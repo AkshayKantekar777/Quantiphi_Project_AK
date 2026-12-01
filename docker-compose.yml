@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_NAME: ${APP_NAME:-NewsPulse AI API}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-newspulse}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:8000}
+      GNEWS_API_KEY: ${GNEWS_API_KEY:-}
+      GNEWS_BASE_URL: ${GNEWS_BASE_URL:-https://gnews.io/api/v4}
+      GNEWS_COUNTRY: ${GNEWS_COUNTRY:-us}
+      GNEWS_LANGUAGE: ${GNEWS_LANGUAGE:-en}
+      GNEWS_MAX_ARTICLES: ${GNEWS_MAX_ARTICLES:-10}
+      GNEWS_TIMEOUT_SECONDS: ${GNEWS_TIMEOUT_SECONDS:-8}
+      ANONYMOUS_COOKIE_SECURE: ${ANONYMOUS_COOKIE_SECURE:-false}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
