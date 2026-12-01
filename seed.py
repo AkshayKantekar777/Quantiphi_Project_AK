@@ -1,0 +1,110 @@
+from datetime import datetime, timedelta, timezone
+
+
+def starter_articles() -> list[dict]:
+    now = datetime.now(timezone.utc)
+    stories = [
+        {
+            "id": "clean-energy-investment",
+            "title": "The clean energy boom is rewriting the global investment playbook",
+            "summary": "A record wave of capital is flowing into renewables as governments and investors race to meet a new generation of energy demand.",
+            "source": "NewsPulse Sample",
+            "category": "Business",
+            "image": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=85",
+            "hours_ago": 1,
+            "read_time": 6,
+            "author": "Olivia Chen",
+            "featured": True,
+            "trending": True,
+        },
+        {
+            "id": "ai-summit-regulation",
+            "title": "World leaders gather to shape the next chapter of AI governance",
+            "summary": "The summit brings together policymakers and researchers to find common ground on safety standards and cross-border oversight.",
+            "source": "NewsPulse Sample",
+            "category": "Technology",
+            "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 2,
+            "read_time": 5,
+            "author": "Marcus Lee",
+            "trending": True,
+        },
+        {
+            "id": "oceans-mapping-mission",
+            "title": "A new generation of ocean maps is revealing hidden ecosystems",
+            "summary": "Researchers are using high-resolution sonar to chart seafloor habitats that have remained unseen for centuries.",
+            "source": "NewsPulse Sample",
+            "category": "Science",
+            "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 3,
+            "read_time": 4,
+            "author": "Priya Nair",
+            "trending": True,
+        },
+        {
+            "id": "cities-rethink-transit",
+            "title": "Inside the cities turning quiet streets into vibrant public spaces",
+            "summary": "From Copenhagen to Bogotá, a people-first approach to urban planning is changing how residents move through their cities.",
+            "source": "NewsPulse Sample",
+            "category": "World",
+            "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 4,
+            "read_time": 7,
+            "author": "Daniel Foster",
+        },
+        {
+            "id": "designing-for-focus",
+            "title": "Why the next wave of tech design is making room for a little less",
+            "summary": "Product teams are embracing calmer interfaces and intentional limits as people rethink their relationship with screens.",
+            "source": "NewsPulse Sample",
+            "category": "Technology",
+            "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 5,
+            "read_time": 5,
+            "author": "Ava Martinez",
+        },
+        {
+            "id": "the-art-of-slow-travel",
+            "title": "The art of slow travel: finding a different rhythm on the road",
+            "summary": "A growing movement of travelers is swapping packed itineraries for deeper connections with the places they visit.",
+            "source": "NewsPulse Sample",
+            "category": "Culture",
+            "image": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 7,
+            "read_time": 8,
+            "author": "Sofia Rivera",
+        },
+        {
+            "id": "markets-steady-outlook",
+            "title": "Markets find their footing as investors look toward a steadier year",
+            "summary": "A resilient jobs report and easing price pressures have given investors renewed confidence in the months ahead.",
+            "source": "NewsPulse Sample",
+            "category": "Business",
+            "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 9,
+            "read_time": 3,
+            "author": "James Wu",
+        },
+        {
+            "id": "forest-restoration",
+            "title": "The surprising science behind forests that grow back stronger",
+            "summary": "New long-term studies suggest that giving nature the right conditions can restore biodiversity faster than expected.",
+            "source": "NewsPulse Sample",
+            "category": "Science",
+            "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+            "hours_ago": 11,
+            "read_time": 6,
+            "author": "Ella Thompson",
+        },
+    ]
+
+    return [
+        {
+            **story,
+            "published_at": now - timedelta(hours=story.pop("hours_ago")),
+            "bookmarked": False,
+            "is_sample": True,
+            "content": story["summary"],
+        }
+        for story in stories
+    ]
